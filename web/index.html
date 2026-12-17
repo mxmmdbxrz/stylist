@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Stylist — Height & Wardrobe Architecture</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="ios-smooth-scroll">
+  <!-- Status Bar / Safe Area Spacer -->
+  <div class="safe-area-top"></div>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-content">
+      <div class="brand-group">
+        <div class="brand-badge">
+          <span class="badge-dot"></span>
+          <span class="brand-logo-text">STYLIST</span>
+        </div>
+        <p class="brand-sub">Height & Aesthetic Architecture</p>
+      </div>
+      <div class="header-actions">
+        <button id="profile-toggle-btn" class="icon-btn" aria-label="Body Profile" title="Height & Body Settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span id="header-height-badge" class="profile-mini-pill">175cm</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Height Optimization Banner -->
+    <div class="height-banner" id="height-banner">
+      <div class="height-banner-left">
+        <div class="ratio-gauge">
+          <div class="ratio-bar">
+            <div class="ratio-torso" id="gauge-torso" style="height: 33.3%;"></div>
+            <div class="ratio-legs" id="gauge-legs" style="height: 66.7%;"></div>
+          </div>
+          <span class="ratio-label">2:3 Split</span>
+        </div>
+        <div class="height-text-group">
+          <div class="height-headline">
+            <span class="highlight-boost" id="banner-boost">+3.5″ Visual Height</span>
+            <span class="score-pill" id="banner-score">96% Opt</span>
+          </div>
+          <p class="height-tip" id="banner-tip">High-rise cut + cropped jacket + low-contrast footwear active</p>
+        </div>
+      </div>
+      <button id="simulator-toggle-btn" class="pill-btn mini-pill">Simulate</button>
+    </div>
+  </header>
+
+  <!-- Main Scrollable Screen Container -->
+  <main class="app-main" id="main-content">
+    
+    <!-- TAB 1: OUTFIT GENERATOR (Default) -->
+    <section id="tab-outfits" class="tab-view active">
+      <!-- Style Filter Bar -->
+      <div class="section-block">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Aesthetic Subculture</h2>
+            <p class="section-subtitle">17 high-personality styles • Zero drab numbness</p>
+          </div>
+          <button id="style-info-btn" class="text-link">Style Guide</button>
+        </div>
+        <div class="style-carousel" id="style-carousel">
+          <!-- Dynamically populated with 17 vibrant styles -->
+        </div>
+      </div>
+
+      <!-- Height-Optimized Recommendation Card -->
+      <div class="section-block">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Today's Height-Optimized Fit</h2>
+            <p class="section-subtitle" id="outfit-aesthetic-label">Streetwear • 2/3 Proportion Focus</p>
+          </div>
+          <button id="generate-outfit-btn" class="pill-btn primary-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+            Generate
+          </button>
+        </div>
+
+        <!-- Visual Silhouette & Garment Stacking Grid -->
+        <div class="outfit-stage" id="outfit-stage">
+          <!-- Left: Proportion Breakdown -->
+          <div class="stage-silhouette">
+            <div class="body-canvas-wrap">
+              <canvas id="silhouette-canvas" width="120" height="260"></canvas>
+              <div class="proportions-overlay">
+                <span class="prop-tag torso-tag">Torso: 33%</span>
+                <span class="prop-tag waist-tag">High Rise Waist</span>
+                <span class="prop-tag legs-tag">Legs: 67%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Garment Stack -->
+          <div class="stage-garments" id="stage-garments">
+            <!-- Dynamically populated outfit pieces -->
+          </div>
+        </div>
+
+        <!-- Height Rationale & Elevation Breakdown -->
+        <div class="elevation-card" id="elevation-card">
+          <div class="elevation-header">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00E676" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+            <span class="elevation-title">Why This Makes You Look Taller</span>
+          </div>
+          <ul class="elevation-list" id="elevation-list">
+            <!-- Dynamic optical breakdown -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="action-grid">
+        <button id="save-outfit-btn" class="action-card">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          <span>Save to Looks</span>
+        </button>
+        <button id="share-outfit-btn" class="action-card">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span>Export Fit</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 2: WARDROBE (My Closet) -->
+    <section id="tab-wardrobe" class="tab-view">
+      <div class="section-block">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">My Wardrobe</h2>
+            <p class="section-subtitle" id="wardrobe-count-label">34 pieces categorized</p>
+          </div>
+          <button id="add-item-btn" class="pill-btn primary-pill">+ Add Piece</button>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="category-tabs" id="category-tabs">
+          <button class="cat-tab active" data-category="all">All</button>
+          <button class="cat-tab" data-category="tops">Tops</button>
+          <button class="cat-tab" data-category="bottoms">Bottoms</button>
+          <button class="cat-tab" data-category="outerwear">Outerwear</button>
+          <button class="cat-tab" data-category="footwear">Shoes</button>
+          <button class="cat-tab" data-category="accessories">Accents</button>
+        </div>
+
+        <!-- Wardrobe Items Grid -->
+        <div class="wardrobe-grid" id="wardrobe-grid">
+          <!-- Dynamically populated item cards -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PAIRING ASSISTANT (What to Wear With What) -->
+    <section id="tab-pairing" class="tab-view">
+      <div class="section-block">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Pairing Assistant</h2>
+            <p class="section-subtitle">Select any garment to see its height-enhancing companions</p>
+          </div>
+        </div>
+
+        <!-- Anchor Piece Selector -->
+        <div class="pairing-selector-card">
+          <label class="input-label" for="pairing-anchor-select">Choose Item to Build Around:</label>
+          <select id="pairing-anchor-select" class="stylist-select"></select>
+        </div>
+
+        <!-- Active Anchor Showcase -->
+        <div class="anchor-showcase" id="anchor-showcase">
+          <!-- Dynamic details for selected piece -->
+        </div>
+
+        <!-- Complementary Companion Grid -->
+        <div class="companion-section">
+          <h3 class="subsection-title">Complementary Pairings</h3>
+          <div class="companion-grid" id="companion-grid">
+            <!-- Dynamic recommended pairs -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: WHAT TO BUY (Smart Gap Analysis) -->
+    <section id="tab-buy" class="tab-view">
+      <div class="section-block">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">What to Buy Next</h2>
+            <p class="section-subtitle">Wardrobe gap analysis • Pieces that unlock maximum height</p>
+          </div>
+        </div>
+
+        <!-- Gap Summary Metrics -->
+        <div class="gap-metrics-card">
+          <div class="gap-metric">
+            <span class="gap-num" id="metric-missing-anchors">2</span>
+            <span class="gap-label">Vertical Anchors Missing</span>
+          </div>
+          <div class="gap-divider"></div>
+          <div class="gap-metric">
+            <span class="gap-num" id="metric-unlocked-fits">+14</span>
+            <span class="gap-label">Outfits Unlocked</span>
+          </div>
+          <div class="gap-divider"></div>
+          <div class="gap-metric">
+            <span class="gap-num" id="metric-avg-boost">+4.2″</span>
+            <span class="gap-label">Potential Visual Boost</span>
+          </div>
+        </div>
+
+        <!-- Recommendations by Purpose -->
+        <div class="buy-section">
+          <h3 class="subsection-title">1. Essential Vertical Anchors</h3>
+          <p class="subsection-desc">High-rise trousers and cropped jackets that instantly elongate your frame.</p>
+          <div class="buy-cards-list" id="buy-anchors-list"></div>
+        </div>
+
+        <div class="buy-section">
+          <h3 class="subsection-title">2. Style Catalysts</h3>
+          <p class="subsection-desc">Character-rich pieces for your top aesthetics that multiply your outfit options.</p>
+          <div class="buy-cards-list" id="buy-catalysts-list"></div>
+        </div>
+
+        <div class="buy-section">
+          <h3 class="subsection-title">3. Footwear & Vertical Color Connectors</h3>
+          <p class="subsection-desc">Shoes with low-contrast sole breaks that seamlessly extend your leg lines.</p>
+          <div class="buy-cards-list" id="buy-footwear-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SAVED LOOKS -->
+    <section id="tab-saved" class="tab-view">
+      <div class="section-block">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Saved Looks</h2>
+            <p class="section-subtitle" id="saved-count-label">Curated personal looks</p>
+          </div>
+          <button id="clear-saved-btn" class="text-link danger-link">Clear All</button>
+        </div>
+        <div class="saved-looks-grid" id="saved-looks-grid">
+          <!-- Dynamically populated saved outfits -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: User Profile & Height/Weight Calibration -->
+  <div class="modal-backdrop" id="profile-modal">
+    <div class="modal-sheet">
+      <div class="sheet-notch"></div>
+      <div class="modal-header">
+        <h3 class="modal-title">Body & Height Architecture</h3>
+        <button class="close-modal-btn" id="close-profile-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="input-label" for="profile-height">Height (cm):</label>
+          <div class="slider-row">
+            <input type="range" id="profile-height-slider" min="140" max="210" value="175" class="stylist-slider">
+            <span class="slider-val" id="profile-height-val">175 cm (5′9″)</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="input-label" for="profile-weight">Weight (kg):</label>
+          <div class="slider-row">
+            <input type="range" id="profile-weight-slider" min="40" max="140" value="70" class="stylist-slider">
+            <span class="slider-val" id="profile-weight-val">70 kg (154 lbs)</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="input-label">Torso / Leg Natural Proportion:</label>
+          <div class="segmented-control" id="profile-proportion-control">
+            <button class="segment-btn" data-prop="long_torso">Long Torso</button>
+            <button class="segment-btn active" data-prop="balanced">Balanced</button>
+            <button class="segment-btn" data-prop="long_legs">Long Legs</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="input-label">Active Style Aesthetics (Pick favorites):</label>
+          <div class="tags-picker" id="profile-styles-picker">
+            <!-- 17 styles chips -->
+          </div>
+        </div>
+
+        <button id="save-profile-btn" class="pill-btn primary-pill full-width-btn">Save Body Architecture</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Height Simulator (Interactive Optical Slider) -->
+  <div class="modal-backdrop" id="simulator-modal">
+    <div class="modal-sheet">
+      <div class="sheet-notch"></div>
+      <div class="modal-header">
+        <h3 class="modal-title">Optical Height Simulator</h3>
+        <button class="close-modal-btn" id="close-sim-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="sim-explainer">See how rise, jacket length, and shoe contrast manipulate visual proportions in real time.</p>
+        
+        <div class="sim-display-wrap">
+          <canvas id="sim-canvas" width="160" height="280"></canvas>
+          <div class="sim-stats">
+            <div class="sim-stat-row">
+              <span>Perceived Ratio:</span>
+              <strong id="sim-stat-ratio">1 : 2.0 (33% / 67%)</strong>
+            </div>
+            <div class="sim-stat-row">
+              <span>Visual Height Delta:</span>
+              <strong id="sim-stat-delta" class="accent-text">+3.8 inches</strong>
+            </div>
+            <div class="sim-stat-row">
+              <span>Leg Elongation:</span>
+              <strong id="sim-stat-elong">Optimal</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="input-label">Trouser Rise:</label>
+          <div class="segmented-control" id="sim-rise-control">
+            <button class="segment-btn" data-rise="low">Low Rise</button>
+            <button class="segment-btn" data-rise="mid">Mid Rise</button>
+            <button class="segment-btn active" data-rise="high">High Rise (+Legs)</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="input-label">Outerwear Hem Length:</label>
+          <div class="segmented-control" id="sim-jacket-control">
+            <button class="segment-btn active" data-length="cropped">Cropped (Waist)</button>
+            <button class="segment-btn" data-length="regular">Regular (Hip)</button>
+            <button class="segment-btn" data-length="long">Long (Knee)</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="input-label">Pant-to-Footwear Contrast:</label>
+          <div class="segmented-control" id="sim-contrast-control">
+            <button class="segment-btn active" data-contrast="tonal">Tonal / Monochromatic</button>
+            <button class="segment-btn" data-contrast="high">High Contrast (Break)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Add Custom Wardrobe Piece -->
+  <div class="modal-backdrop" id="add-item-modal">
+    <div class="modal-sheet">
+      <div class="sheet-notch"></div>
+      <div class="modal-header">
+        <h3 class="modal-title">Add Garment to Closet</h3>
+        <button class="close-modal-btn" id="close-add-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="input-label" for="item-name">Garment Name:</label>
+          <input type="text" id="item-name" class="stylist-input" placeholder="e.g. High-Waist Pleated Tweed Trousers">
+        </div>
+
+        <div class="form-group">
+          <label class="input-label" for="item-category">Category:</label>
+          <select id="item-category" class="stylist-select">
+            <option value="tops">Top (Shirt / Knit / Tee)</option>
+            <option value="bottoms">Bottom (Trousers / Denim)</option>
+            <option value="outerwear">Outerwear (Jacket / Coat)</option>
+            <option value="footwear">Footwear (Shoes / Boots)</option>
+            <option value="accessories">Accent (Watch / Bag / Jewelry)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="input-label" for="item-style">Primary Style Aesthetic:</label>
+          <select id="item-style" class="stylist-select">
+            <!-- Populated dynamically with 17 styles -->
+          </select>
+        </div>
+
+        <div class="form-group" id="group-item-rise">
+          <label class="input-label">Rise / Hem Crop (Height Impact):</label>
+          <div class="segmented-control" id="item-rise-control">
+            <button class="segment-btn" data-val="low">Low Rise</button>
+            <button class="segment-btn" data-val="mid">Mid Rise</button>
+            <button class="segment-btn active" data-val="high">High Rise (Optimal)</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="input-label" for="item-color">Primary Color Tone:</label>
+          <div class="color-palette-picker" id="item-color-picker">
+            <!-- Color swatches -->
+          </div>
+        </div>
+
+        <button id="save-new-item-btn" class="pill-btn primary-pill full-width-btn">Save to Wardrobe</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation Bar (iOS / Android Hybrid) -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="tab-outfits">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span>Outfits</span>
+    </button>
+    <button class="nav-item" data-tab="tab-wardrobe">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span>Closet</span>
+    </button>
+    <button class="nav-item" data-tab="tab-pairing">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+      <span>Pair It</span>
+    </button>
+    <button class="nav-item" data-tab="tab-buy">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span>Buy Next</span>
+    </button>
+    <button class="nav-item" data-tab="tab-saved">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      <span>Saved</span>
+    </button>
+  </nav>
+
+  <!-- Safe Area Bottom (Home Indicator) -->
+  <div class="safe-area-bottom"></div>
+
+  <!-- Audio Chime & Script Core -->
+  <script src="app.js"></script>
+</body>
+</html>
